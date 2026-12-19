@@ -1,0 +1,57 @@
+﻿! GX Shield — власні правила (синтаксис AdBlock Plus / EasyList)
+! Після змін запустіть: python tools/build_rules.py --offline
+!
+! ---- Рекламні мережі, знайдені на newdeaf.co ----
+||traffmovie.com^
+||vak345.com^
+!
+! ---- Відеореклама (VAST / VPAID / преролли) ----
+||imasdk.googleapis.com/pal/
+||pubads.g.doubleclick.net^
+||securepubads.g.doubleclick.net^
+||googleads.g.doubleclick.net^
+||ad.doubleclick.net^
+||adservice.google.com^
+||videoroll.net^
+||buzzoola.com^
+||betweendigital.com^
+||otm-r.com^
+||adriver.ru^
+||adfox.ru^
+||ads.adfox.ru^
+||yandex.ru/ads/$script,xmlhttprequest,subdocument
+||an.yandex.ru^
+||exoclick.com^
+||magsrv.com^
+||realsrv.com^
+||adsterra.com^
+||propellerads.com^
+||popads.net^
+||popcash.net^
+||onclickads.net^
+||hilltopads.net^
+||clickadu.com^
+||adcash.com^
+||juicyads.com^
+||trafficjunky.net^
+||spotxchange.com^
+||spotx.tv^
+||springserve.com^
+||vidoomy.com^
+||aniview.com^
+||ad-maven.com^
+||admaven.com^
+||a-ads.com^
+/vast.xml$xmlhttprequest,third-party
+/vast/*$xmlhttprequest,subdocument,third-party
+/vpaid/*$script,xmlhttprequest,subdocument,third-party
+!
+! ---- Косметика: оверлеї над плеєрами ----
+##iframe[src*="traffmovie."]
+##iframe[src*="/libs/vast/"]
+##iframe[src*="/vast/ima/"]
+##[id^="zone_"]:empty
+##.adsbygoogle
+##ins.adsbygoogle
+##div[id^="yandex_rtb"]
+##div[id^="adfox_"]

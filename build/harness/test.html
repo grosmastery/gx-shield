@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><body>
+<div class="jw-flag-ads"><video></video></div>
+<script>
+window.__errors=[];
+window.addEventListener('error',e=>__errors.push(e.message+' @'+e.filename+':'+e.lineno));
+const ev={addListener(){}};
+window.chrome={runtime:{onInstalled:ev,onStartup:ev,onMessage:ev,getURL:p=>p,sendMessage(){},getManifest:()=>({version:'1.0.0'})},
+ storage:{local:{get:async d=>d||{}},onChanged:ev},
+ declarativeNetRequest:{onRuleMatchedDebug:ev,updateEnabledRulesets:async()=>{},getDynamicRules:async()=>[],updateDynamicRules:async()=>{},setExtensionActionOptions:async()=>{},getMatchedRules:async()=>({rulesMatchedInfo:[]})},
+ scripting:{getRegisteredContentScripts:async()=>[],registerContentScripts:async()=>{},unregisterContentScripts:async()=>{},insertCSS:async()=>{}},
+ action:{setBadgeBackgroundColor:async()=>{},setBadgeText:async()=>{}},
+ webNavigation:{onCommitted:ev}, tabs:{query:async()=>[]}};
+</script>
+<script src="../../extension/background/service-worker.js"></script>
+<script src="../../extension/content/player.js"></script>
+<script src="../../extension/content/youtube-main.js"></script>
+<script src="../../extension/resources/ima3.js"></script>
+<script>
+setTimeout(()=>{
+ const r={errors:__errors};
+ // IMA stub flow
+ const l=new google.ima.AdsLoader(new google.ima.AdDisplayContainer());
+ l.addEventListener(google.ima.AdErrorEvent.Type.AD_ERROR,e=>{r.imaError=e.getError().getErrorCode(); document.title='DONE'});
+ l.requestAds(new google.ima.AdsRequest());
+ r.prune=JSON.stringify(JSON.parse('{"a":1,"adPlacements":[1],"playerResponse":{"playerAds":[2],"x":3}}'));
+ window.__result=r;
+},300);
+</script>

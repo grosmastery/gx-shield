@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>GX Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <div class="brand">
+      <span class="name">GX SHIELD</span>
+      <span class="sub">блокувальник реклами</span>
+    </div>
+    <label class="switch" title="Увімкнути / вимкнути">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="status" id="status">
+    <div class="shield-ring"><span id="statusIcon">●</span></div>
+    <div>
+      <div class="status-title" id="statusTitle">Захист увімкнено</div>
+      <div class="host" id="host">—</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="value" id="tabCount">0</div>
+      <div class="label">на цій сторінці</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="totalCount">0</div>
+      <div class="label">усього заблоковано</div>
+    </div>
+  </section>
+
+  <button id="siteToggle" class="btn">Не блокувати на цьому сайті</button>
+  <button id="reload" class="btn ghost" hidden>Перезавантажити сторінку</button>
+
+  <footer>
+    <span id="version"></span>
+    <a href="#" id="whitelistLink">Білий список (<span id="wlCount">0</span>)</a>
+  </footer>
+
+  <section id="whitelistPanel" class="whitelist" hidden>
+    <ul id="whitelist"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
